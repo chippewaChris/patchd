@@ -1,0 +1,18 @@
+# Installomator vendored version lock
+#
+# The output parser in InstallomatorExecutor.swift is built against this version.
+# Do not update without verifying parser compatibility against new log output format.
+# See Sources/Core/Executor/InstallomatorExecutor.swift — InstallomatorOutputParser
+
+version=10.9beta
+date=2025-12-23
+commit=vendored
+label_count=1121
+
+# To update:
+#   1. Pull new Installomator.sh from upstream
+#   2. Run Scripts/extract-labels.sh to regenerate Labels.txt
+#   3. Audit output format changes in printlog() and finalizeApp()
+#   4. Update parser patterns in InstallomatorOutputParser if needed
+#   5. Update this file
+#   6. Run ExecutorTests to verify parser against known output fixtures

@@ -1,0 +1,60 @@
+{
+  "_comment": "patchd fleet policy — deliver via MDM configuration profile",
+  "_profile": {
+    "PayloadType": "com.apple.ManagedClient.preferences",
+    "PayloadContent": {
+      "com.webflow.patchd": {
+        "Forced": []
+      }
+    }
+  },
+
+  "agentPolicy": {
+
+    "_comment_reasoningBackend": "auto | foundationModels | anthropic | ollama | ruleBased",
+    "preferredReasoningBackend": "auto",
+
+    "_comment_assessmentInterval": "How often to run the assessment cycle, in seconds",
+    "assessmentIntervalSeconds": 3600,
+
+    "_comment_mdmOwned": "Bundle IDs where MDM policy owns the update. Agent will not act directly.",
+    "mdmOwnedBundleIDs": [
+      "com.microsoft.teams",
+      "com.crowdstrike.falcon",
+      "com.jamfsoftware.selfservice.mac"
+    ],
+
+    "_comment_excludedLabels": "Installomator labels the agent will never use.",
+    "excludedLabels": [
+      "googlechrome",
+      "firefox"
+    ],
+
+    "_comment_preferredLabels": "Label overrides. Key is the deprecated/avoided label, value is preferred.",
+    "preferredLabels": {
+      "googlechrome": "googlechromepkg",
+      "firefox":      "firefoxpkg"
+    },
+
+    "_comment_approval": "Minimum risk level requiring explicit approval before action. low | medium | high | critical",
+    "requireApprovalForRiskLevel": "high",
+
+    "_comment_sessionCap": "Maximum updates applied in a single agent session.",
+    "maxUpdatesPerSession": 5,
+
+    "_comment_maintenanceWindow": "If set, execution only occurs within this window (24hr HH:MM). Null = no restriction.",
+    "maintenanceWindowStart": null,
+    "maintenanceWindowEnd": null,
+
+    "_comment_deferral": "Whether users can defer update prompts, and for how long cumulatively.",
+    "allowUserDeferral": true,
+    "maxDeferralHours": 72,
+
+    "_comment_telemetry": "Reporting sinks. Omit or null to disable.",
+    "datadogAPIKey": null,
+    "fleetAggregatorURL": null,
+
+    "_comment_privacy": "Redact hostname and username from payloads sent to external APIs.",
+    "redactPIIFromAPIPayloads": true
+  }
+}

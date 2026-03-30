@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.webflow.patchd</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/patchd</string>
+    </array>
+
+    <!-- Run at load and keep alive -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Standard I/O -->
+    <key>StandardOutPath</key>
+    <string>/private/var/log/patchd.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/private/var/log/patchd.log</string>
+
+    <!-- Throttle restarts — wait 30s before restarting after crash -->
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <!-- Root execution required for software installation -->
+    <!-- Deploy via MDM as a LaunchDaemon (not LaunchAgent) -->
+
+    <!-- Managed preferences domain — deliver policy via MDM config profile -->
+    <!-- Profile PayloadType: com.apple.ManagedClient.preferences           -->
+    <!-- PayloadContent domain: com.webflow.patchd                          -->
+</dict>
+</plist>
